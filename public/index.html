@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NelaVoice AI — తెలుగు వ్యవసాయ సహాయకుడు</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">నే</span>
+        <div>
+          <h1>NelaVoice AI</h1>
+          <p>తెలుగు · English farming voice assistant</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="toggle">
+          <input type="checkbox" id="speak-replies" checked>
+          <span>Speak replies</span>
+        </label>
+        <button type="button" id="lang-toggle" class="ghost">Voice: తెలుగు</button>
+        <button type="button" id="clear-history" class="ghost danger">Clear history</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel history-panel">
+        <div class="panel-head">
+          <h2>Conversation</h2>
+          <span id="history-count" class="pill">0</span>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </aside>
+
+      <main class="panel chat-panel">
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="composer" class="composer" autocomplete="off">
+          <button type="button" id="mic" class="mic" aria-pressed="false" title="Hold a conversation by voice">
+            <span class="mic-icon" aria-hidden="true"></span>
+            <span class="mic-label">Speak</span>
+          </button>
+          <label class="sr-only" for="input">Message</label>
+          <textarea id="input" rows="2" placeholder="పంట గురించి అడగండి…  Ask about a crop"></textarea>
+          <button type="submit" class="send">Send</button>
+        </form>
+        <p id="status" class="status">Ready. Microphone works in Chrome and Edge.</p>
+      </main>
+
+      <aside class="panel guide-panel">
+        <div class="panel-head">
+          <h2>Crop guide</h2>
+        </div>
+        <ul id="crop-list" class="crop-list"></ul>
+        <div class="hints">
+          <p class="hint-title">Try asking</p>
+          <button type="button" class="chip" data-ask="వానాకాలం వరికి ఎరువు ఎంత?">వరి ఎరువు</button>
+          <button type="button" class="chip" data-ask="cotton pink bollworm control">Cotton bollworm</button>
+          <button type="button" class="chip" data-ask="నల్లరేగడి నేలకు ఏ పంట?">నల్లరేగడి</button>
+          <button type="button" class="chip" data-ask="tomato leaf curl">Tomato leaf curl</button>
+          <button type="button" class="chip" data-ask="రబీలో వేరుశెనగ నీటి యాజమాన్యం">వేరుశెనగ నీరు</button>
+          <button type="button" class="chip" data-ask="మిరపలో తామర పురుగు">మిరప తామర</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
