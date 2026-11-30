@@ -15,14 +15,16 @@ jobs:
 
       - name: Test application
         run: |
-          curl --retry 15 --retry-delay 3 --retry-connrefused --fail http://localhost:3000/ -o page.html
+          sleep 15
+          curl --retry 15 --retry-all-errors --retry-delay 3 --max-time 10 --fail http://localhost:3000/ -o page.html
           grep -qi "NelaVoice" page.html
 
       - name: Show logs
         if: always()
-        run: docker compose logs
+        run: |
+          docker compose ps -a
+          docker compose logs
 
       - name: Stop application
         if: always()
         run: docker compose down
-        
