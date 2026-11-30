@@ -1,0 +1,19 @@
+services:
+  nelavoice:
+    build: .
+    image: nelavoice-ai:latest
+    container_name: nelavoice-ai
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      HISTORY_FILE: /app/data/history.json
+      MAX_HISTORY: "200"
+      DEFAULT_LANGUAGE: te
+    volumes:
+      - nelavoice-history:/app/data
+    restart: unless-stopped
+
+volumes:
+  nelavoice-history:

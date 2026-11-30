@@ -1,0 +1,24 @@
+{
+  "name": "nelavoice-ai",
+  "version": "1.0.0",
+  "description": "NelaVoice AI — a Telugu-English voice farming assistant with rule-based crop analysis and conversation history.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "farming",
+    "telugu",
+    "voice",
+    "agriculture",
+    "nelavoice"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
