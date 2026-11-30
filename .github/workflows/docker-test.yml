@@ -1,0 +1,28 @@
+name: Docker App Test
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start application
+        run: docker compose up --build -d
+
+      - name: Test application
+        run: |
+          curl --retry 15 --retry-delay 3 --retry-connrefused --fail http://localhost:3000/ -o page.html
+          grep -qi "NelaVoice" page.html
+
+      - name: Show logs
+        if: always()
+        run: docker compose logs
+
+      - name: Stop application
+        if: always()
+        run: docker compose down
+        
